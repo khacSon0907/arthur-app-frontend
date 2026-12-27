@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bell, Menu, Search, X } from 'lucide-react'
+import { Bell, Search, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { navigation } from '@/shared/navigation'
 import avatar from '@/assets/avatar.svg'
 import styles from './Layout.module.scss'
 
-export function Header({
-  openMenu,
-  menuOpen,
-}: {
-  openMenu: () => void
-  menuOpen: boolean
-}) {
+export function Header() {
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [notifications, setNotifications] = useState(false)
@@ -35,15 +29,6 @@ export function Header({
   )
   return (
     <header className={styles.header}>
-      <button
-        className={styles.menuButton}
-        onClick={openMenu}
-        aria-label="Open menu"
-        aria-expanded={menuOpen}
-        aria-controls="app-sidebar"
-      >
-        <Menu size={23} />
-      </button>
       <div className={styles.searchBox}>
         <Search size={19} aria-hidden="true" />
         <input

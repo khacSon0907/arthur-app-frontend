@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  gap: var(--space);
+}
+.page h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -0.8px;
+}
+.page > p {
+  margin: 0;
+  color: var(--muted);
+}
+.links {
+  display: grid;
+  gap: 12px;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-weight: 600;
+}
+.link > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.link > span {
+  flex: 1;
+}
+.link:hover {
+  border-color: var(--accent);
+}
+.link > button {
+  margin: 0;
+}

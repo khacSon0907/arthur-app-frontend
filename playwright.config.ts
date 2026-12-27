@@ -3,7 +3,8 @@ import { defineConfig } from '@playwright/test'
 const widths = [360, 390, 430, 768, 1440]
 export default defineConfig({
   testDir: './e2e',
-  fullyParallel: true, workers: 1,
+  fullyParallel: true,
+  workers: 1,
   reporter: 'list',
   use: { baseURL: 'http://127.0.0.1:4173', browserName: 'chromium' },
   projects: widths.map((width) => ({

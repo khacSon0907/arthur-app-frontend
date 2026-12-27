@@ -4,6 +4,9 @@ import { LessonsPage, LessonDetailPage } from '@/features/lessons'
 import { FlashcardsPage } from '@/features/flashcards'
 import { AdminLessonsPage } from '@/features/admin'
 import { DashboardPage } from '@/features/dashboard'
+import { PracticePage } from '@/features/practice'
+import { ProfilePage } from '@/features/profile'
+import { ProgressPage } from '@/features/progress'
 import { EmptyPage } from '@/shared/components/EmptyPage'
 import { AppLayout } from '@/shared/components/layout/AppLayout'
 import { ThemeProvider } from '@/shared/components/layout/ThemeProvider'
@@ -17,6 +20,11 @@ export function AppRouter() {
           <Route element={<AppLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/dashboard" element={<Navigate to="/" replace />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile/settings" element={<EmptyPage />} />
+            <Route path="/practice/:module" element={<EmptyPage />} />
             {[
               'vocabulary',
               'grammar',

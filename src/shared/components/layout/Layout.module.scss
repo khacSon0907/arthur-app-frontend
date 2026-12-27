@@ -274,7 +274,7 @@
 .backdrop {
   display: none;
 }
-@media (max-width: 1050px) and (min-width: 768px) {
+@media (max-width: 1050px) and (min-width: 769px) {
   .layout {
     --sidebar-width: 205px;
   }
@@ -288,69 +288,46 @@
     padding-inline: 20px;
   }
 }
-@media (max-width: 767px) {
+
+@media (max-width: 768px) {
   .sidebar {
-    transform: translateX(-100%);
-    visibility: hidden;
-    transition:
-      transform 0.2s ease,
-      visibility 0.2s;
-    width: min(var(--sidebar-width), 85vw);
-  }
-  .sidebar.open {
-    transform: translateX(0);
-    visibility: visible;
-  }
-  .backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    border: 0;
-    background: rgba(16, 27, 49, 0.48);
-    z-index: 19;
+    display: none;
   }
   .content {
     margin-left: 0;
   }
   .header {
-    min-height: 64px;
-    padding: 0 12px;
-    gap: 8px;
-  }
-  .menuButton,
-  .closeMenu {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-  }
-  .closeMenu {
-    margin-left: auto;
+    min-height: calc(64px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px)
+      max(12px, env(safe-area-inset-right, 0px)) 0
+      max(12px, env(safe-area-inset-left, 0px));
+    gap: 10px;
   }
   .headerActions {
-    gap: 3px;
+    gap: 4px;
   }
   .avatar span {
     display: none;
   }
   .avatar img {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
   .searchBox {
     flex: 1;
+    min-width: 0;
     padding: 0 9px;
-    gap: 5px;
+    gap: 6px;
+  }
+  .searchBox input {
+    font-size: 16px;
   }
   .searchBox kbd {
     display: none;
   }
   .main {
-    padding: 16px 14px 28px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sidebar {
-    transition: none;
+    padding: 16px max(14px, env(safe-area-inset-right, 0px))
+      calc(84px + env(safe-area-inset-bottom, 0px))
+      max(14px, env(safe-area-inset-left, 0px));
   }
 }

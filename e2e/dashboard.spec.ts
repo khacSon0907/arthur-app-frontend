@@ -21,41 +21,71 @@ test('dashboard fits the viewport and captures a screenshot', async ({
   })
 })
 
-test('navigation works and mobile menu dismisses', async ({
-  page,
-}, testInfo) => {
+test('navigation matches the viewport', async ({ page }, testInfo) => {
   await page.goto('/')
-  const nav = page.getByRole('navigation', { name: 'Main navigation' })
-  if (Number(testInfo.project.name) < 768) {
-    const open = page.getByRole('button', { name: 'Open menu' })
-    await expect(nav).toBeHidden()
-    await open.click()
-    await expect(nav).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(nav).toBeHidden()
-    await open.click()
-    await page
-      .getByRole('button', { name: 'Close menu overlay' })
-      .click({ position: { x: Number(testInfo.project.name) - 10, y: 100 } })
-    await expect(nav).toBeHidden()
-    await open.click()
+  const mobile = Number(testInfo.project.name) <= 768
+  const tabs = page.getByRole('navigation', { name: 'Mobile navigation' })
+  const sidebar = page.getByRole('navigation', { name: 'Main navigation' })
+  if (mobile) {
+    await expect(sidebar).toBeHidden()
+    await expect(tabs).toBeVisible()
+    await expect(tabs.getByRole('link')).toHaveCount(5)
+    await expect(tabs.getByRole('link', { name: 'Home' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    await tabs.getByRole('link', { name: 'Words' }).click()
+    await expect(page).toHaveURL(/\/vocabulary$/)
+    await tabs.getByRole('link', { name: 'Practice' }).click()
+    await expect(page.getByRole('heading', { name: 'Practice' })).toBeVisible()
+    for (const name of [
+      'Grammar',
+      'Listening',
+      'Speaking',
+      'TOEIC Practice',
+      'Quizzes',
+      'Review',
+    ]) {
+      await expect(
+        page.getByRole('main').getByRole('link', { name }),
+      ).toBeVisible()
+    }
+    await page.getByRole('main').getByRole('link', { name: 'Grammar' }).click()
+    await expect(page).toHaveURL(/\/practice\/grammar$/)
+    await expect(tabs.getByRole('link', { name: 'Practice' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    await tabs.getByRole('link', { name: 'Progress' }).click()
+    await expect(
+      page.getByRole('heading', { name: 'Progress', exact: true }),
+    ).toBeVisible()
+    await tabs.getByRole('link', { name: 'Profile' }).click()
+    await page.getByRole('main').getByRole('link', { name: 'Settings' }).click()
+    await expect(page).toHaveURL(/\/profile\/settings$/)
+  } else {
+    await expect(tabs).toBeHidden()
+    await expect(sidebar).toBeVisible()
+    await sidebar.getByRole('link', { name: 'Vocabulary' }).click()
+    await expect(page).toHaveURL(/\/vocabulary$/)
   }
-  await nav.getByRole('link', { name: 'Vocabulary' }).click()
-  await expect(page).toHaveURL(/\/vocabulary$/)
-  if (Number(testInfo.project.name) < 768) await expect(nav).toBeHidden()
 })
 
 test('dark mode persists after reload', async ({ page }, testInfo) => {
   await page.goto('/')
-  if (Number(testInfo.project.name) < 768)
-    await page.getByRole('button', { name: 'Open menu' }).click()
-  const toggle = page.getByRole('switch', { name: 'Dark Mode' })
+  const mobile = Number(testInfo.project.name) <= 768
+  if (mobile)
+    await page
+      .getByRole('navigation', { name: 'Mobile navigation' })
+      .getByRole('link', { name: 'Profile' })
+      .click()
+  const toggle = mobile
+    ? page.getByRole('main').getByRole('switch', { name: 'Dark Mode' })
+    : page.getByRole('switch', { name: 'Dark Mode' })
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  if (Number(testInfo.project.name) < 768)
-    await page.getByRole('button', { name: 'Open menu' }).click()
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 })

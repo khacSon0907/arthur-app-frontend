@@ -47,3 +47,12 @@ Dashboard dùng dữ liệu tĩnh trong src/features/dashboard/data/dashboard.ts
 - Ảnh chụp được lưu trong artifacts/screenshots/.
 - Dark Mode được lưu trong localStorage.
 
+## PWA và điện thoại
+
+Bản production tạo manifest và service worker tự cập nhật. Chạy `npm run build` rồi `npm run preview` để xem bản PWA. Khi triển khai, dùng HTTPS và cấu hình máy chủ trả `index.html` cho các đường dẫn của React Router. Service worker hoạt động sau lần truy cập trực tuyến đầu tiên.
+
+Ở chiều rộng tối đa 768px, thanh dưới gồm Home, Words, Practice, Progress và Profile. Dark Mode nằm trong Profile trên điện thoại.
+
+- `npm run test:pwa` kiểm tra bản build, icon và điều hướng offline bằng Chromium.
+- Icon tạm nằm trong `public/icons/`. Thay các PNG đúng kích thước khi có logo chính thức. Có thể sửa `icon.svg` và chạy `node scripts/generate-icons.mjs` để tạo lại PNG.
+- Kiểm tra trên iPhone bằng Safari và Add to Home Screen. Trên Android, dùng chức năng cài ứng dụng của trình duyệt. Xác nhận chế độ standalone, vùng tai thỏ, thanh Home Indicator và cập nhật phiên bản trên thiết bị thật.

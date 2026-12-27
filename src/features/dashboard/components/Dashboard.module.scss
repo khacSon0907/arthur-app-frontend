@@ -340,7 +340,7 @@
   font-weight: 600;
   line-height: 1.45;
 }
-@media (min-width: 768px) and (max-width: 1100px) {
+@media (min-width: 769px) and (max-width: 1100px) {
   .statCard {
     padding: 12px;
     gap: 9px;
@@ -368,7 +368,7 @@
     width: 52%;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .dashboard {
     gap: 20px;
   }
@@ -392,7 +392,7 @@
   .heroArt {
     position: relative;
     width: 100%;
-    height: 115px;
+    height: clamp(115px, 32vw, 240px);
     object-fit: cover;
     object-position: right 63%;
     mask-image: none;
@@ -464,4 +464,15 @@
     transition: none;
   }
 }
-@media (min-width: 768px) and (max-width: 950px) { .heroContent { padding: 20px; max-width: 60%; } .heroArt { width: 48%; } .hero p { font-size: 14px; } }
+@media (min-width: 769px) and (max-width: 950px) {
+  .heroContent {
+    padding: 20px;
+    max-width: 60%;
+  }
+  .heroArt {
+    width: 48%;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+}

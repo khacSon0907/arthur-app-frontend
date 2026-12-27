@@ -1,17 +1,13 @@
-import { BookOpen, Moon, Sun, Trophy, X } from 'lucide-react'
+import { BookOpen, Trophy } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { navigation } from '@/shared/navigation'
 import trophy from '@/assets/trophy.svg'
-import { useTheme } from './theme'
+import { ThemeToggle } from './ThemeToggle'
 import styles from './Layout.module.scss'
 
-export function Sidebar({ open, close }: { open: boolean; close: () => void }) {
-  const { theme, toggleTheme } = useTheme()
+export function Sidebar() {
   return (
-    <aside
-      className={styles.sidebar + (open ? ' ' + styles.open : '')}
-      id="app-sidebar"
-    >
+    <aside className={styles.sidebar} id="app-sidebar">
       <div className={styles.brand}>
         <span className={styles.brandIcon}>
           <BookOpen size={25} strokeWidth={2.4} />
@@ -24,13 +20,6 @@ export function Sidebar({ open, close }: { open: boolean; close: () => void }) {
             Be Better Today!
           </small>
         </div>
-        <button
-          className={styles.closeMenu}
-          onClick={close}
-          aria-label="Close menu"
-        >
-          <X size={22} />
-        </button>
       </div>
       <nav className={styles.nav} aria-label="Main navigation">
         {navigation.map(({ label, path, icon: Icon }, i) => (
@@ -38,7 +27,6 @@ export function Sidebar({ open, close }: { open: boolean; close: () => void }) {
             <NavLink
               to={path}
               end={path === '/'}
-              onClick={close}
               className={({ isActive }) =>
                 styles.navLink + (isActive ? ' ' + styles.active : '')
               }
@@ -49,18 +37,7 @@ export function Sidebar({ open, close }: { open: boolean; close: () => void }) {
           </div>
         ))}
       </nav>
-      <button
-        className={styles.themeToggle}
-        role="switch"
-        aria-checked={theme === 'dark'}
-        onClick={toggleTheme}
-      >
-        {theme === 'dark' ? <Sun size={21} /> : <Moon size={21} />}
-        <span>Dark Mode</span>
-        <span className={styles.switchTrack}>
-          <span />
-        </span>
-      </button>
+      <ThemeToggle />
       <div className={styles.keepCard}>
         <img src={trophy} alt="" />
         <div>

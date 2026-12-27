@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { ThemeProvider } from '@/shared/components/layout/ThemeProvider'
 import { AppLayout } from '@/shared/components/layout/AppLayout'
+import { PracticePage } from '@/features/practice'
+import { ProfilePage } from '@/features/profile'
 import { DashboardPage } from './DashboardPage'
 
 function renderDashboard() {
@@ -13,7 +15,10 @@ function renderDashboard() {
         <Routes>
           <Route element={<AppLayout />}>
             <Route path="/" element={<DashboardPage />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/vocabulary" element={<p>Vocabulary page</p>} />
+            <Route path="/practice/grammar" element={<p>Grammar page</p>} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -41,37 +46,61 @@ describe('Dashboard', () => {
     ).toHaveAttribute('aria-valuenow', '20')
   })
 
-  it('changes and remembers the theme across mounts', async () => {
+  it('changes and remembers the theme through Profile', async () => {
     const user = userEvent.setup()
     const view = renderDashboard()
-    await user.click(screen.getByRole('switch', { name: 'Dark Mode' }))
+    await user.click(
+      within(
+        screen.getByRole('navigation', { name: 'Mobile navigation' }),
+      ).getByRole('link', { name: 'Profile' }),
+    )
+    await user.click(
+      within(screen.getByRole('main')).getByRole('switch', {
+        name: 'Dark Mode',
+      }),
+    )
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(localStorage.getItem('arthur-theme')).toBe('dark')
     view.unmount()
     renderDashboard()
-    expect(screen.getByRole('switch', { name: 'Dark Mode' })).toBeChecked()
-    await user.click(screen.getByRole('switch', { name: 'Dark Mode' }))
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+    await user.click(
+      within(
+        screen.getByRole('navigation', { name: 'Mobile navigation' }),
+      ).getByRole('link', { name: 'Profile' }),
+    )
+    const toggle = within(screen.getByRole('main')).getByRole('switch', {
+      name: 'Dark Mode',
+    })
+    expect(toggle).toBeChecked()
+    await user.click(toggle)
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
   })
 
-  it('opens and closes the mobile menu and navigates', async () => {
+  it('navigates with bottom tabs and opens practice links', async () => {
     const user = userEvent.setup()
     renderDashboard()
-    const open = screen.getByRole('button', { name: 'Open menu' })
-    await user.click(open)
-    expect(open).toHaveAttribute('aria-expanded', 'true')
-    await user.keyboard('{Escape}')
-    expect(open).toHaveAttribute('aria-expanded', 'false')
-    await user.click(open)
-    await user.click(screen.getByRole('button', { name: 'Close menu overlay' }))
-    expect(open).toHaveAttribute('aria-expanded', 'false')
-    await user.click(open)
-    await user.click(
-      within(
-        screen.getByRole('navigation', { name: 'Main navigation' }),
-      ).getByRole('link', { name: 'Vocabulary' }),
+    const nav = within(
+      screen.getByRole('navigation', { name: 'Mobile navigation' }),
     )
+    expect(nav.getAllByRole('link')).toHaveLength(5)
+    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    await user.click(nav.getByRole('link', { name: 'Words' }))
     expect(screen.getByText('Vocabulary page')).toBeInTheDocument()
-    expect(open).toHaveAttribute('aria-expanded', 'false')
+    await user.click(nav.getByRole('link', { name: 'Practice' }))
+    expect(
+      screen.getByRole('heading', { name: 'Practice' }),
+    ).toBeInTheDocument()
+    await user.click(
+      within(screen.getByRole('main')).getByRole('link', { name: 'Grammar' }),
+    )
+    expect(screen.getByText('Grammar page')).toBeInTheDocument()
+    expect(nav.getByRole('link', { name: 'Practice' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 })
