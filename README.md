@@ -36,3 +36,14 @@ Mở địa chỉ Vite hiển thị. Các trang chưa gọi API. Axios đọc UR
 4. Component dùng hook để lấy dữ liệu. Hook gọi hàm API, hàm API dùng Axios client. Feature khác chỉ import qua `index.ts`. Shared không import feature.
 
 Feature lessons là mẫu tham khảo. Các trang hiện chưa sử dụng hook truy vấn.
+
+## Dashboard và kiểm thử
+
+Dashboard dùng dữ liệu tĩnh trong src/features/dashboard/data/dashboard.ts. Ảnh thay thế nằm trong src/assets/.
+
+- npm run test chạy Vitest và React Testing Library.
+- npm run test:e2e chạy Playwright ở 360, 390, 430, 768 và 1440px.
+- Cài Chromium trước bằng npx playwright install chromium.
+- Ảnh chụp được lưu trong artifacts/screenshots/.
+- Dark Mode được lưu trong localStorage.
+

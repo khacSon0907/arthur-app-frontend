@@ -1,0 +1,467 @@
+.dashboard {
+  display: grid;
+  gap: var(--space);
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius);
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(110deg, #e6efff 0%, #d4e6ff 65%, #b5d7ff 100%);
+  box-shadow: var(--shadow);
+}
+.heroArt {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 56%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 20%);
+}
+.heroContent {
+  padding: 26px 32px;
+  color: #20365c;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -1.6px;
+  font-weight: 750;
+}
+.hero p {
+  margin: 9px 0 18px;
+  font-size: 16px;
+  color: #465e83;
+  font-weight: 500;
+}
+.primaryButton {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: #4268df;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  box-shadow: 0 4px 10px rgba(66, 104, 223, 0.23);
+}
+.primaryButton:hover {
+  background: #3155c7;
+}
+[data-tone='blue'] {
+  --tone-bg: var(--blue-bg);
+  --tone: var(--blue);
+}
+[data-tone='purple'] {
+  --tone-bg: var(--purple-bg);
+  --tone: var(--purple);
+}
+[data-tone='green'] {
+  --tone-bg: var(--green-bg);
+  --tone: var(--green);
+}
+[data-tone='orange'] {
+  --tone-bg: var(--orange-bg);
+  --tone: var(--orange);
+}
+[data-tone='pink'] {
+  --tone-bg: var(--pink-bg);
+  --tone: var(--pink);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.statCard,
+.moduleCard,
+.progressCard,
+.goalCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.statCard {
+  min-height: 106px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.statIcon,
+.moduleIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--tone);
+  background: var(--tone-bg);
+}
+.statIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+}
+.statText {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+}
+.statText strong {
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.statText span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.sparkline {
+  width: min(78px, 24%);
+  height: 36px;
+  margin-left: auto;
+  color: var(--tone);
+  flex-shrink: 0;
+}
+.sectionHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.dashboard h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.65px;
+  line-height: 1.3;
+}
+.sectionHeading > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.modules {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.moduleCard {
+  position: relative;
+  padding: 16px;
+  min-height: 141px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  min-width: 0;
+}
+.moduleCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.moduleIcon {
+  width: 43px;
+  height: 43px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.moduleArrow {
+  position: absolute;
+  right: 14px;
+  top: 17px;
+  color: var(--tone);
+}
+.moduleCard strong {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.moduleCard small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.bottomGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(245px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.progressCard,
+.goalCard {
+  padding: 20px;
+}
+.progressBody {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+.ring {
+  width: 130px;
+  aspect-ratio: 1;
+  position: relative;
+  flex-shrink: 0;
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+}
+.ring > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.ring strong {
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+.ring small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.checklist li:last-child {
+  border-bottom: 0;
+}
+.checked {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.pending {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.checklist small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.goalColumn {
+  display: grid;
+  gap: 14px;
+}
+.goalTitle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.goalTitle svg {
+  color: var(--accent);
+}
+.goalNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 10px;
+}
+.goalNumbers strong {
+  font-size: 20px;
+}
+.goalNumbers span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.goalTrack {
+  height: 9px;
+  border-radius: 10px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.goalTrack span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.goalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 13px;
+}
+.quoteCard {
+  margin: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(115deg, #4268df, #6572d8);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+}
+.quoteCard svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+.quoteCard p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .statCard {
+    padding: 12px;
+    gap: 9px;
+  }
+  .statIcon {
+    width: 36px;
+    height: 36px;
+  }
+  .statText strong {
+    font-size: 22px;
+  }
+  .sparkline {
+    display: none;
+  }
+  .modules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bottomGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .goalColumn {
+    grid-template-columns: 1fr 1fr;
+  }
+  .heroArt {
+    width: 52%;
+  }
+}
+@media (max-width: 767px) {
+  .dashboard {
+    gap: 20px;
+  }
+  .hero {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .heroContent {
+    padding: 20px;
+    order: 0;
+  }
+  .hero h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 7px 0 14px;
+  }
+  .heroArt {
+    position: relative;
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+    object-position: right 63%;
+    mask-image: none;
+    z-index: -1;
+    order: 1;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .statCard {
+    min-height: 78px;
+    padding: 12px 16px;
+  }
+  .statText strong {
+    font-size: 23px;
+  }
+  .modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .moduleCard {
+    padding: 13px;
+    min-height: 122px;
+  }
+  .moduleIcon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 9px;
+  }
+  .sectionHeading > span {
+    display: none;
+  }
+  .dashboard h2 {
+    font-size: 19px;
+  }
+  .bottomGrid,
+  .goalColumn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progressCard,
+  .goalCard {
+    padding: 16px;
+  }
+  .progressBody {
+    gap: 12px;
+  }
+  .ring {
+    width: 100px;
+  }
+  .ring strong {
+    font-size: 22px;
+  }
+  .checklist li {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .checklist small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .checklist small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moduleCard {
+    transition: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 950px) { .heroContent { padding: 20px; max-width: 60%; } .heroArt { width: 48%; } .hero p { font-size: 14px; } }
